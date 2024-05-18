@@ -8,6 +8,8 @@ import psycopg2
 from config import load_config
 import pandas as pd
 
+
+
 def connect(config):
     """ Connect to the PostgreSQL database server """
     try:
@@ -21,6 +23,6 @@ def connect(config):
 
 if __name__ == '__main__':
     config = load_config()
-    conn=connect(config)
+    conn= connect(config)
     df=pd.read_sql_query("SELECT * from dbo.mark",con=conn)
     print(df)
