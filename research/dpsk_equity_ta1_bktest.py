@@ -588,7 +588,7 @@ def run_backtest(ticker='QQQ', start_date='2025-01-01', end_date='2026-10-06',
 # 5. Rolling Window Backtest (Walk-Forward)
 # ------------------------------
 
-def run_rolling_backtest(ticker='QQQ', start_date='2025-01-01', end_date='2026-08-03',
+def run_rolling_backtest(ticker='QQQ', start_date='2025-01-01', end_date='2026-12-24',
                          initial_capital=100000, train_window=100, test_window=20,
                          forecast_days=5, threshold=0.02):
     """
@@ -771,7 +771,7 @@ if __name__ == "__main__":
     engine = run_backtest(
         ticker='QQQ',
         start_date='2025-01-01',
-        end_date='2026-10-06',
+        end_date='2026-12-24',
         initial_capital=100000,
         forecast_days=5,
         threshold=0.02  # Only trade if predicted return > 2% or < -2%

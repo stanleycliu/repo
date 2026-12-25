@@ -156,7 +156,6 @@ for ticker in ticker_list:
     order by e.ticker, 2
     """
     betaDic={'SPY':1,'QQQ':1.16,'IWM':1.3,'SOXX':2.5}
-
     beta= betaDic[ticker]
     dfse = db.get_data_as_dataframe(seas_qry)
 
