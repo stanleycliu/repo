@@ -83,6 +83,7 @@ class Outlier_Check:
         model =  IsolationForest(contamination=contam)
         model.fit(data) 
         data['anomaly'] = model.predict(data)
+        print(data)
                             
          
     def validate_sharpe(self, threshold=10):

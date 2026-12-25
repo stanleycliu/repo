@@ -8,9 +8,8 @@ import psycopg2
 from config import load_config
 import pandas as pd
 
-
-
-def connect(config):
+def connect():
+    config= load_config()
     """ Connect to the PostgreSQL database server """
     try:
         # connecting to the PostgreSQL server
@@ -22,7 +21,7 @@ def connect(config):
 
 
 if __name__ == '__main__':
-    config = load_config()
-    conn= connect(config)
-    df=pd.read_sql_query("SELECT * from dbo.mark",con=conn)
+    #config = load_config()
+    conn= connect()
+    df=pd.read_sql_query("SELECT * from dbo.entity",con=conn)
     print(df)

@@ -1,0 +1,79 @@
+{
+    "name": "household-income-us-historical",
+    "title": "Income Limits for Each Fifth and Top 5 Percent of All Households:  1967 to 2016",
+    "description": "Households as of March of the following year. Income in current and 2016 CPI-U-RS adjusted dollars.",
+    "sources": [
+      {
+        "path": "https://www2.census.gov",
+        "title": "United States Census Bureau"
+      }
+    ],
+    "resources": [
+      {
+        "name": "household-income-us-historical",
+        "path": "https://www2.census.gov/programs-surveys/cps/tables/time-series/historical-income-households/h01ar.xls",
+        "format": "xls",
+        "description": "2016 dollars",
+        "schema": {
+          "fields": [
+            {
+              "name": "Year",
+              "type": "year"
+            },
+            {
+              "name": "Number (thousands)",
+              "type": "number"
+            },
+            {
+              "name": "Lowest",
+              "type": "number",
+              "description": "Upper limit of each fifth (dollars)"
+            },
+            {
+              "name": "Second",
+              "type": "number",
+              "description": "Upper limit of each fifth (dollars)"
+            },
+            {
+              "name": "Third",
+              "type": "number",
+              "description": "Upper limit of each fifth (dollars)"
+            },
+            {
+              "name": "Fourth",
+              "type": "number",
+              "description": "Upper limit of each fifth (dollars)"
+            },
+            {
+              "name": "Top 5 percent",
+              "type": "number",
+              "description": "Lower limit of top 5 percent (dollars)"
+            }
+          ]
+        }
+      }
+    ],
+    "views": [
+      {
+        "name": "comparison-of-upper-limit-of-each-fifth-and-lower-limit-of-top-5-percent",
+        "title": "Comparison of upper limit of each fifth and lower limit of top 5 percent (2016 dollars)",
+        "resources": [
+          "household-income-us-historical"
+        ],
+        "specType": "simple",
+        "spec": {
+          "type": "line",
+          "group": "Year",
+          "series": [
+            "Lowest",
+            "Second",
+            "Third",
+            "Fourth",
+            "Top 5 percent"
+          ]
+        }
+      }
+    ],
+    "readme": "Upper limits of incomes for each fifth and lower limit of income for top 5 percent of all housholds from 1967 to 2016.\nThis dataset is acquired from U.S. Census Bureau, Current Population Survey, Annual Social and Economic Supplements. For information on confidentiality protection, sampling error, nonsampling error, and definitions, see //www2.census.gov/programs-surveys/cps/techdocs/cpsmar17.pdf",
+    "collection": "wealth-income-and-inequality"
+  }

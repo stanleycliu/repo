@@ -1,0 +1,43 @@
+{
+	"folders": [
+		{
+			"path": "database"
+		},
+		{
+			"path": "quandl"
+		},
+		{
+			"path": "risk"
+		},
+		{
+			"path": "tutorial"
+		},
+		{
+			"path": "util"
+		},
+		{
+			"path": "yahoo"
+		},
+		{
+			"path": "trading"
+		},
+		{
+			"path": "web"
+		},
+		{
+			"path": "econ"
+		},
+		{
+			"path": "lib"
+		},
+		{
+			"path": "ibkr"
+		},
+		{
+			"path": "research"
+		},
+		{
+			"path": "loader"
+		}
+	]
+}
