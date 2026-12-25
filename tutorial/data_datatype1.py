@@ -25,6 +25,13 @@ Make a copy of a list with the copy() method: mylist = thislist.copy()
 Make a copy of a list with the list() method: mylist = list(thislist)
     
 '''
+#shallow copy a list
+a=[1,2,3,4]
+b=a[:]
+c=a.copy()
+d=list(a)
+d=a #This is reference 
+
 thistuple = ("apple", "banana", "cherry")
 print(thistuple[0])
 #tuple constructor
@@ -72,7 +79,6 @@ Mthod: add(),clear(),copy(), difference(), difference_update(),pop(),remove(),un
 '''
 s={1,2,3}
 s.add(5)
-print(s)
 
 thisset = {"apple", "banana", "cherry"}
 thisset2 = {"apple", "mango", "pineapple"}
@@ -186,6 +192,7 @@ def countdown2(n):
     while n >= 0:
         print(n)
         n -= 1
+        
 def factorial(n):
      return 1 if n <= 1 else n * factorial(n - 1)
 
@@ -194,6 +201,12 @@ def factorial2(n):
     for i in range(2, n + 1):
         return_value *= i
     return return_value
+    
+def factorial(x):
+#    while True:
+    if x==1:
+        return 1        
+    return x*factorial(x-1)
 
 def Fibonacci(n):
     if n<= 0:
@@ -222,8 +235,7 @@ def prime_factors(n):
 
 def primeFactors(n):
     import math
-    out=[]
-     
+    out=[]     
     # Print the number of two's that divide n
     while n % 2 == 0:
         out.append(2)
@@ -241,19 +253,8 @@ def primeFactors(n):
     # number greater than 2
     if n > 2:
         out.append(n)
-    return out    
-    
-def factorial(x):
-#    while True:
-    if x==1:
-        return 1        
-    return x*factorial(x-1)
+    return out       
 
-def factorial2(n):        
-    res = 1      
-    for i in range(2, n+1): 
-        res *= i 
-    return res 
 #flatten list using extend
 def flatten_extend(nested):
     flat= []
@@ -276,6 +277,45 @@ try:
 except:
     print ("An error occurred")
 ##Decorator
+def make_pretty(func):
+    def inner(*args):
+        print("I got decorated")
+        return func(*args)
+    return inner
+@make_pretty    
+def ordinary(x):
+    print("I am ordinary " + x )   
+
+ordinary('student')
+    
+#Two decorators
+def star(func):
+    def inner(*args, **kwargs):
+        print("*" * 15)
+        func(*args, **kwargs)
+        print("*" * 15)
+    return inner
+
+def percent(func):
+    def inner(*args, **kwargs):
+        print("%" * 15)
+        func(*args, **kwargs)
+        print("%" * 15)
+    return inner
+    
+@star
+@percent
+def printer(msg):
+    print(msg)
+
+printer("Hello")
+''' output
+%%%%%%%%%%%%%%%
+***************
+Hello
+***************
+%%%%%%%%%%%%%%%    
+    '''
 def decorator_list(fnc):
     def inner(list_of_tuples):
         return [fnc(val[0], val[1]) for val in list_of_tuples]
@@ -285,8 +325,23 @@ def add_together(a, b):
     return a + b
 
 print(add_together([(1, 3), (3, 17), (5, 5), (6, 7)]))    
+#assignment 
+list1 = ["Tom", "Sam", "Jim"]
+list2 = list1
+id(list1)
+id(list2)
+# lists, dicts, and sets functions can only create shallow copy 
+#new_list = list(original_list)
+#new_dict = dict(original_dict)
+#new_set = set(original_set)
+#to create shallow list copy use list[:]
 
-
+def shallow_copy(dic_in):
+   copy={}
+   for k, v in dic_in.items():
+       copy[k] = v
+   return copy	
+   
 def deep_copy(dic_in):
    copy={}
    copy2={}
@@ -302,11 +357,12 @@ dd = {'a': 1,
 'b': 2, 
 'c': {'d': 4, 'e': 5}
 }
+#In shallow copy del and add new element will not impact on original copy
+cc['e']=10
+del cc['c']
     
 cc= deep_copy(dd)
 cc['c']['d'] = 44
-
-
 
 def deepcopy_dict(d):
     new_dict = {}
@@ -378,6 +434,7 @@ def myFun2(**kwargs):
     for key, value in kwargs.items():
         print ("%s == %s" %(key, value))
 myFun2(first ='Geeks', mid ='for', last='Geeks')  
+
 #reverse string
 def reverseString( s):
     def helper(left, right):
@@ -385,8 +442,7 @@ def reverseString( s):
             s[left], s[right] = s[right], s[left]
             helper(left + 1, right - 1)
     helper(0, len(s) - 1)
-    return s
-    
+    return s    
         
 def reverseString2(s):
     left, right = 0, len(s) - 1
@@ -477,6 +533,7 @@ else:
 #generator functions are a special kind of function that return a lazy iterator. 
 #These are objects that you can loop over like a list. However, unlike lists, lazy iterators do not store their contents in memory
 
+import sys
 sq_gc = (num**2 for num in range(50000))
 sq_ls = [num**2 for num in range(50000)]
 #generator return 112 vs list size = 43032

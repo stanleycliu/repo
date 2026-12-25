@@ -1,0 +1,17 @@
+{
+    "equity":{
+    "field":["Ticker","Date","Open","High","Low","Close","Volume","Dividend","Split"],
+    "table":"raw.yahoo_equity_data",
+    "ticker":"select ticker from dbo.entity where class in ('ETF') and enabled ='Y' "    
+    },
+    "index":{
+    "field": ["Ticker","Date","Open","High","Low","Close","Volume"],
+    "table": "raw.yahoo_index_data",
+    "ticker": "select ticker from dbo.entity where class in ('Equity Index') and enabled ='Y' "    
+    },
+    "rate":{
+    "field": ["Ticker","Date","Close"],
+    "table": "raw.yahoo_rate_data",
+    "ticker": "select ticker from dbo.entity where class in ('Bond Yield','Currency Index','Commodity Index') and enabled ='Y' "
+    }
+}

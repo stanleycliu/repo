@@ -1,9 +1,4 @@
 # -*- coding: utf-8 -*-
-"""
-Created on Sun Mar 31 10:16:47 2024
-
-@author: chliu
-"""
 
 #Q1) Write a program to find the factorial of a number using recursion.
 def factorial(n):
@@ -51,8 +46,6 @@ count_of_numbers_result = dict(sorted(count_of_numbers.items(), key=lambda i:i[1
 from datetime import datetime
 datetime.strptime("2021-08-01", "%Y-%m-%d").strftime("%d-%m-%Y")
 
-
-
 #Q4) write a program to find a number that is prime or not prime.
 def is_prime(n):
     if n<2:
@@ -67,8 +60,7 @@ n=int(input('enter a number:'))
 if is_prime(n):
     print(f'given number {n} is prime')
 else:
-    print(f'given number {n} is not prime')
-    
+    print(f'given number {n} is not prime')    
     
 #Q5) write a program to delete duplicates and return the list without duplicates.
 def delete_duplicates(arr):
@@ -84,6 +76,12 @@ reverse_res=sorted(delete_duplicates(array), reverse=True)
 print(f'given array is: {array}')
 print(f'array without duplicates is: {res}')
 print(f'array without duplicates in reverse order is:{reverse_res}')
+
+a=[1,2,3]
+b=a
+c=list(a)
+a.append(4)
+b.append(5)
 
 #Q6) Write a program to find the second large number in a list.
 def find_second_largest_num(arr):
@@ -194,7 +192,74 @@ print(stack)
 print(stack.pop()) 
   
 print(stack)
+##Stack class
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.next = None
 
+class Stack:
+    # Initializing a stack.
+    # Use a dummy node, which is
+    # easier for handling edge cases.
+    def __init__(self):
+        self.head = Node("head")
+        self.size = 0
+
+    # String representation of the stack
+    def __str__(self):
+        cur = self.head.next
+        out = ""
+        while cur:
+            out += str(cur.value) + "->"
+            cur = cur.next
+        return out[:-2]
+
+    # Get the current size of the stack
+    def getSize(self):
+        return self.size
+
+    # Check if the stack is empty
+    def isEmpty(self):
+        return self.size == 0
+
+    # Get the top item of the stack
+    def peek(self):
+
+        # Sanitary check to see if we
+        # are peeking an empty stack.
+        if self.isEmpty():
+            raise Exception("Peeking from an empty stack")
+        return self.head.next.value
+
+    # Push a value into the stack.
+    def push(self, value):
+        node = Node(value)
+        node.next = self.head  # Make the new node point to the current head
+        self.head = node  # Update the head to be the new node
+        self.size += 1
+
+
+    # Remove a value from the stack and return.
+    def pop(self):
+        if self.isEmpty():
+            raise Exception("Popping from an empty stack")
+        remove = self.head.next
+        self.head.next = self.head.next.next
+        self.size -= 1
+        return remove.value
+# Driver Code
+if __name__ == "__main__":
+    stack = Stack()
+    for i in range(1, 11):
+        stack.push(i)
+    print(f"Stack: {stack}")
+
+    for _ in range(1, 6):
+        remove = stack.pop()
+        print(f"Pop: {remove}")
+    print(f"Stack: {stack}")
+##End stack class
 #tree recusive
 class TreeNode:
     def __init__(self, value):

@@ -50,4 +50,4 @@ ax.scatter(df_raw.index, df_raw['Price'], color='black', label = 'Normal')
 ax.scatter(bad.index,bad['Price'], color='red', label = 'Anomaly')
 plt.legend()
 plt.grid()
-plt.show();
+plt.show()
